@@ -3,58 +3,68 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ZIAD STORE - زياد | برزنتيشن ومواقع بتولع نار 🔥</title>
+<title>ZIAD STORE - زياد | برزنتيشن ومواقع 🔥</title>
 <style>
 *{box-sizing:border-box; margin:0; padding:0; font-family:Arial, sans-serif;}
+html, body{overflow-x:hidden !important; max-width:100% !important;}
 body{background:#0a0a0a; color:white; text-align:center; transition:0.3s;}
 body.light{background:#f5f5f5; color:#111;}
 body.light .form-box{background:white; color:#111;}
 body.light .form-box p{color:#555;}
 body.light input, body.light select, body.light textarea{background:#eee; color:#111; border:1px solid #ccc;}
 
-.fire-box{background: linear-gradient(180deg, #000, #1a0500, #0a0a0a); padding: 20px 10px 15px;}
-.flames{font-size:32px; animation: flames 0.5s infinite alternate; display:block;}
-@keyframes flames{from{transform:scale(1) rotate(-2deg);} to{transform:scale(1.15) rotate(2deg); filter:brightness(1.5);}}
-.fire-title{font-size:42px; font-weight:900; margin-top:8px; background: linear-gradient(180deg, #fff200, #ffcc00 30%, #ff4d00 60%, #ff0000); -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: shake 0.3s infinite;}
-@keyframes shake{0%{transform:translateY(0);} 50%{transform:translateY(-2px);} 100%{transform:translateY(0);}}
-.profile-pic{width:155px; height:155px; border-radius:50%; object-fit:cover; border:4px solid #ffcc00; box-shadow: 0 0 25px #ff4d00, 0 0 45px #ffcc00; animation: picFire 1.2s infinite alternate;}
-@keyframes picFire{from{box-shadow:0 0 15px #ff4d00;} to{box-shadow:0 0 30px #ffcc00, 0 0 50px #ff0000;}}
-.badge{background:#25D366; color:white; padding:6px 14px; border-radius:20px; font-size:13px; font-weight:bold; display:inline-block; margin-top:10px;}
+.fire-box{background: linear-gradient(180deg, #000, #1a0500, #0a0a0a); padding: 20px 10px 15px; position:relative; z-index:1;}
+.flames{font-size:32px; display:block;}
+.fire-title{font-size:42px; font-weight:900; margin-top:8px; background: linear-gradient(180deg, #fff200, #ffcc00 30%, #ff4d00 60%, #ff0000); -webkit-background-clip: text; -webkit-text-fill-color: transparent;}
 
-.top-btns{display:flex; gap:8px; justify-content:center; margin:12px;}
+.pic-3d{width:150px; height:150px; border-radius:50%; object-fit:cover; border:4px solid #ffcc00; box-shadow: 0 15px 30px rgba(255,77,0,0.5), 0 5px 10px rgba(0,0,0,0.5); animation: float3d 3s ease-in-out infinite;}
+@keyframes float3d{0%{transform:translateY(0);} 50%{transform:translateY(-8px);} 100%{transform:translateY(0);}}
+.badge{background:#25D366; color:white; padding:6px 14px; border-radius:20px; font-size:13px; font-weight:bold; display:inline-block; margin-top:10px;}
+.top-btns{display:flex; gap:8px; justify-content:center; margin:12px; position:relative; z-index:1;}
 .top-btns button{padding:10px 14px; border-radius:20px; border:1px solid #ffcc00; background:#111; color:#ffcc00; font-weight:bold;}
 
-.card{background:white; color:#111; margin:15px; padding:18px; border-radius:22px; text-align:right; box-shadow: 0 10px 25px rgba(0,0,0,0.4), 0 0 0 2px #ffcc00;}
+.card{background:white; color:#111; margin:15px; padding:18px; border-radius:22px; text-align:right; box-shadow: 0 10px 25px rgba(0,0,0,0.4), 0 0 0 2px #ffcc00; position:relative; z-index:1;}
 .card h3{font-size:20px; margin-bottom:5px;}
 .card p{color:#555; font-size:14px; line-height:1.6;}
 .price{color:#00a651; font-weight:bold; font-size:19px; margin:8px 0;}
-.btn-fire{display:block; text-align:center; text-decoration:none; background: linear-gradient(45deg, #ff0000, #ff4d00, #ffcc00); background-size:200% 200%; animation: fireBtn 1s infinite alternate; color:white; padding:14px; border-radius:14px; font-weight:bold; font-size:17px; margin-top:10px; box-shadow:0 0 20px #ff4d00;}
-@keyframes fireBtn{from{background-position:0% 0%;} to{background-position:100% 100%;}}
-.btn-wa{display:block; text-align:center; text-decoration:none; background:#25D366; color:white; padding:14px; border-radius:14px; font-weight:bold; font-size:17px; margin-top:10px; box-shadow:0 0 20px #25D366; animation: waPulse 1s infinite alternate;}
-@keyframes waPulse{from{transform:scale(1);} to{transform:scale(1.03);}}
+
+.btn-3d{display:block; text-align:center; text-decoration:none; background: linear-gradient(180deg, #ffcc00, #ff4d00); color:white; padding:16px; border-radius:16px; font-weight:bold; font-size:18px; margin-top:10px; box-shadow: 0 6px 0 #a30000, 0 10px 20px rgba(0,0,0,0.4);}
+.btn-3d:active{transform:translateY(4px); box-shadow: 0 2px 0 #a30000;}
+.btn-wa{display:block; text-align:center; text-decoration:none; background:#25D366; color:white; padding:14px; border-radius:14px; font-weight:bold; font-size:17px; margin-top:10px;}
 .btn-dark{display:block; text-align:center; text-decoration:none; background:#111; color:#ffcc00; padding:13px; border-radius:14px; font-weight:bold; margin-top:10px; border:1px solid #ffcc00;}
 .btn-blue{display:block; text-align:center; text-decoration:none; background:#007bff; color:white; padding:13px; border-radius:14px; font-weight:bold; margin-top:10px;}
 
-.form-box{background:#161616; margin:15px; padding:20px; border-radius:22px; border:1px solid #ffcc00; text-align:right;}
+.flip-box{perspective:800px; margin:15px; position:relative; z-index:1;}
+.flip-inner{position:relative; width:100%; height:170px; transition:transform 0.6s; transform-style:preserve-3d;}
+.flip-box.flip .flip-inner{transform:rotateY(180deg);}
+.flip-front, .flip-back{position:absolute; width:100%; height:100%; backface-visibility:hidden; border-radius:22px; padding:18px; text-align:right;}
+.flip-front{background:white; color:#111; border:2px solid #ffcc00;}
+.flip-back{background:#111; color:#ffcc00; transform:rotateY(180deg); border:2px solid #ffcc00;}
+.flip-back p{color:#ddd;}
+
+.form-box{background:#161616; margin:15px; padding:20px; border-radius:22px; border:1px solid #ffcc00; text-align:right; position:relative; z-index:1;}
 .form-box h3{color:#ffcc00; text-align:center; margin-bottom:5px;}
 .form-box p{color:#aaa; text-align:center; font-size:13px; margin-bottom:12px;}
 input,select,textarea{width:100%; padding:13px; border-radius:12px; border:1px solid #333; background:#222; color:white; margin:6px 0 12px; font-size:15px;}
-.send{width:100%; padding:15px; border:none; border-radius:14px; background: linear-gradient(45deg, #ff0000, #ff4d00, #ffcc00); background-size:200% 200%; animation: fireBtn 1s infinite alternate; color:white; font-size:18px; font-weight:bold; box-shadow:0 0 20px #ff4d00;}
-.count-box{background: linear-gradient(45deg, #ff0000, #ff4d00); margin:15px; padding:12px; border-radius:15px; font-weight:bold;}
+.send{width:100%; padding:15px; border:none; border-radius:14px; background: linear-gradient(180deg, #ffcc00, #ff4d00); color:white; font-size:18px; font-weight:bold; box-shadow: 0 6px 0 #a30000;}
+.send:active{transform:translateY(4px); box-shadow: 0 2px 0 #a30000;}
+.count-box{background: linear-gradient(45deg, #ff0000, #ff4d00); margin:15px; padding:12px; border-radius:15px; font-weight:bold; position:relative; z-index:1;}
 .stars{font-size:30px; cursor:pointer; text-align:center; letter-spacing:5px;}
-.call-shake{display:block; text-align:center; text-decoration:none; background:#ff0000; color:white; padding:15px; border-radius:14px; font-weight:bold; font-size:18px; margin:15px; animation: shakeCall 0.6s infinite;}
-@keyframes shakeCall{0%{transform:rotate(0);} 25%{transform:rotate(2deg) scale(1.02);} 50%{transform:rotate(-2deg);} 75%{transform:rotate(2deg);} 100%{transform:rotate(0);}}
-.footer{color:#777; font-size:12px; padding:15px; line-height:1.8;}
-.qr-box{background:white; color:#111; margin:15px; padding:18px; border-radius:22px;}
+.call-btn{display:block; text-align:center; text-decoration:none; background:#ff0000; color:white; padding:15px; border-radius:14px; font-weight:bold; font-size:18px; margin:15px; position:relative; z-index:1;}
+.footer{color:#777; font-size:12px; padding:15px; line-height:1.8; position:relative; z-index:1;}
+.qr-box{background:white; color:#111; margin:15px; padding:18px; border-radius:22px; position:relative; z-index:1;}
 </style>
 </head>
 <body>
 
+<!-- شرار بينور - شفاف من غير خلفية سودة -->
+<canvas id="fireCanvas" style="position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:9999;"></canvas>
+
 <div class="fire-box">
   <span class="flames">🔥🔥🔥🔥🔥</span>
-  <img src="ziad.jpg" class="profile-pic" alt="زياد">
+  <img src="ziad.jpg" class="pic-3d" alt="زياد">
   <div class="fire-title">ZIAD STORE</div>
-  <p>أنا زياد - بعمل برزنتيشن ومواقع بتولع نار 🔥</p>
+  <p>أنا زياد - بعمل برزنتيشن ومواقع 🔥</p>
   <div><span class="badge">🟢 متاح دلوقتي - رد سريع</span></div>
   <p style="color:#ffcc00; font-size:13px; margin-top:8px;">أفوه - الواسطى - بني سويف</p>
   <span class="flames">🔥🔥🔥🔥🔥</span>
@@ -68,60 +78,65 @@ input,select,textarea{width:100%; padding:13px; border-radius:12px; border:1px s
 <div class="count-box">🔥 <span id="counter">150</span> واحد طلب من زياد، وانت اللي عليك الدور 🔥</div>
 <div class="count-box" style="background:linear-gradient(45deg,#ffcc00,#ff4d00); color:#111;">🔥 باقي 5 أماكن بس النهاردة - الحق احجز 🔥</div>
 
-<div class="card">
-  <h3>📊 برزنتيشن للمدرسة</h3>
-  <p>عربي / انجليزي - شرائح مرتبة - صور وألوان جامدة</p>
-  <div class="price">بيبدأ من 100 جنيه 🔥</div>
-  <a class="btn-fire" href="https://wa.me/201159805487?text=أهلا زياد 🔥 عايز برزنتيشن للمدرسة، ده بكام؟">اطلب برزنتيشن 📊</a>
+<div class="flip-box" onclick="this.classList.toggle('flip')">
+  <div class="flip-inner">
+    <div class="flip-front">
+      <h3>📊 برزنتيشن للمدرسة</h3>
+      <p>عربي / انجليزي - شرائح مرتبة - صور وألوان جامدة</p>
+      <p style="color:#ff4d00; font-weight:bold;">👆 دوس على الكارت عشان تشوف السعر</p>
+    </div>
+    <div class="flip-back">
+      <h3>السعر 🔥</h3>
+      <p style="font-size:24px; font-weight:bold; color:#ffcc00;">بيبدأ من 100 جنيه</p>
+      <p>دوس تاني عشان يرجع</p>
+    </div>
+  </div>
 </div>
 
 <div class="card">
   <h3>🎓 برزنتيشن جامعة / مشروع تخرج</h3>
   <p>مشروع كامل - PowerPoint + Word - تنسيق احترافي</p>
   <div class="price">بيبدأ من 250 جنيه 🔥</div>
-  <a class="btn-fire" href="https://wa.me/201159805487?text=أهلا زياد 🔥 عايز برزنتيشن للجامعة، ده بكام؟">اطلب برزنتيشن جامعة 🎓</a>
+  <a class="btn-3d" href="https://wa.me/201159805487?text=أهلا زياد 🔥 عايز برزنتيشن للجامعة، ده بكام؟">اطلب برزنتيشن جامعة 🎓</a>
 </div>
 
 <div class="card">
   <h3>🌐 موقع لمحلك / مكتبتك</h3>
   <p>موقع زي موقعي ده - صور وأسعار وزرار واتساب - بيظهر على جوجل</p>
   <div class="price">بيبدأ من 500 جنيه 🔥</div>
-  <a class="btn-fire" href="https://wa.me/201159805487?text=أهلا زياد 🔥 عايز موقع لمحلي، ده بكام؟">اطلب موقع 🌐</a>
+  <a class="btn-3d" href="https://wa.me/201159805487?text=أهلا زياد 🔥 عايز موقع لمحلي، ده بكام؟">اطلب موقع 🌐</a>
 </div>
 
 <div class="card" style="border:3px solid red;">
-  <h3>🚨 خدمة المستعجل - عايزه دلوقتي حالا؟</h3>
+  <h3>🚨 خدمة المستعجل</h3>
   <p>لو مستعجل، زياد هيخلصهولك في ساعة واحدة بس، بزيادة 50 جنيه بس.</p>
   <div class="price">مستعجل = +50 جنيه 🚨</div>
-  <a class="btn-fire" href="https://wa.me/201159805487?text=أهلا زياد 🚨 مستعجل، عايز الشغل في ساعة، ده بكام؟">اطلب مستعجل 🚨</a>
+  <a class="btn-3d" href="https://wa.me/201159805487?text=أهلا زياد 🚨 مستعجل، عايز الشغل في ساعة، ده بكام؟">اطلب مستعجل 🚨</a>
 </div>
 
 <div class="card" style="background:#e8ffe8;">
-  <h3>👬 عرض الصحاب - هات صاحبك ووفّر</h3>
+  <h3>👬 عرض الصحاب</h3>
   <p>انت وصاحبك اطلبوا مع بعض، وانتوا الاتنين تاخدوا خصم 20%.</p>
   <div class="price">خصم 20% ليك انت وصاحبك 💚</div>
   <a class="btn-wa" href="https://wa.me/201159805487?text=أهلا زياد 👬 انا وصاحبي عايزين عرض الصحاب، ده بكام؟">اطلب عرض الصحاب 👬</a>
 </div>
 
 <div class="card" style="background:#fff3cd;">
-  <h3>💳 اشترك مع زياد - باقة المدرسين</h3>
-  <p>كل شهر 3 برزنتيشنات بـ 500 جنيه بدل 750 جنيه. وفر 250 جنيه كل شهر.</p>
+  <h3>💳 اشترك مع زياد</h3>
+  <p>كل شهر 3 برزنتيشنات بـ 500 جنيه بدل 750 جنيه.</p>
   <div class="price">500 جنيه / شهر بدل 750 💳</div>
   <a class="btn-dark" href="https://wa.me/201159805487?text=أهلا زياد 💳 عايز اشترك في باقة المدرسين، ده بكام؟">اشترك دلوقتي 💳</a>
 </div>
 
 <div class="card">
   <h3>⭐ قيّم شغل زياد بنفسك</h3>
-  <p>استلمت شغلك؟ دوس على النجوم وقول رأيك، رأيك هيبان للناس.</p>
-  <div class="stars" id="stars">
-    <span onclick="rate(1)">⭐</span><span onclick="rate(2)">⭐</span><span onclick="rate(3)">⭐</span><span onclick="rate(4)">⭐</span><span onclick="rate(5)">⭐</span>
-  </div>
+  <p>استلمت شغلك؟ دوس على النجوم وقول رأيك.</p>
+  <div class="stars"><span onclick="rate(1)">⭐</span><span onclick="rate(2)">⭐</span><span onclick="rate(3)">⭐</span><span onclick="rate(4)">⭐</span><span onclick="rate(5)">⭐</span></div>
   <p id="rateMsg" style="text-align:center; color:#00a651; font-weight:bold; margin-top:8px;"></p>
   <p style="text-align:center;">⭐⭐⭐⭐⭐ "أحسن برزنتيشن عملته" - أحمد، 3ع</p>
   <p style="text-align:center;">⭐⭐⭐⭐⭐ "سلملي الشغل في نفس اليوم" - مريم، جامعة</p>
 </div>
 
-<!-- الخريطة - بلينك زياد الحقيقي -->
 <div class="card">
   <h3>🗺️ وصلني لزياد</h3>
   <p>زياد في أفوه - دوس يوصلك لحد عنده بالظبط.</p>
@@ -131,9 +146,7 @@ input,select,textarea{width:100%; padding:13px; border-radius:12px; border:1px s
 <div class="form-box" id="order">
   <h3>📝 اطلب حاجة مخصوصة من زياد</h3>
   <p>اكتب اللي انت عايزه، وزياد هيرد عليك بالسعر بنفسه</p>
-  <label>اسمك:</label>
-  <input id="n" placeholder="مثلا: أحمد">
-  <label>انت عايز ايه؟</label>
+  <input id="n" placeholder="اسمك - مثلا: أحمد">
   <select id="s">
     <option>عايز برزنتيشن</option>
     <option>عايز موقع</option>
@@ -141,23 +154,21 @@ input,select,textarea{width:100%; padding:13px; border-radius:12px; border:1px s
     <option>عايز عرض الصحاب 👬</option>
     <option>عايز اشترك 💳</option>
   </select>
-  <label>اشرحلي عايز ايه بالظبط:</label>
   <textarea id="d" placeholder="مثلا: برزنتيشن عن تلوث البيئة، 15 شريحة، بالعربي، عايزه بكرة"></textarea>
   <button class="send" onclick="sendZiad()">ابعت لزياد واتساب 🔥📲</button>
   <p style="margin-top:10px;">زياد هو اللي بيرد عليك، وبيقولك السعر قبل ما يبدأ</p>
   <a class="btn-wa" href="https://wa.me/201159805487">كلم زياد واتساب 📲 01159805487</a>
 </div>
 
-<a class="call-shake" href="tel:01159805487">📞 اتصل بزياد دلوقتي - 01159805487</a>
+<a class="call-btn" href="tel:01159805487">📞 اتصل بزياد دلوقتي - 01159805487</a>
 
 <div class="qr-box">
   <h3>📱 QR بتاع زياد</h3>
   <p>اعمل سكان للكود ده، يفتحلك الموقع على طول</p>
   <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https://ziad962008.github.io/ziad-store/" style="width:180px; height:180px; margin:10px;">
-  <p style="font-size:12px; color:#777;">اطبع الكود ده وحطه على أي ورقة بتديها للزبون</p>
 </div>
 
-<a href="https://wa.me/?text=ادخل موقع زياد 🔥 https://ziad962008.github.io/ziad-store/" style="display:block; background:#111; color:#ffcc00; padding:13px; border-radius:14px; text-align:center; font-weight:bold; text-decoration:none; margin:15px; border:1px solid #ffcc00;">ابعت موقعي لصاحبك 📲</a>
+<a href="https://wa.me/?text=ادخل موقع زياد 🔥 https://ziad962008.github.io/ziad-store/" style="display:block; background:#111; color:#ffcc00; padding:13px; border-radius:14px; text-align:center; font-weight:bold; text-decoration:none; margin:15px; border:1px solid #ffcc00; position:relative; z-index:1;">ابعت موقعي لصاحبك 📲</a>
 
 <p class="footer">ZIAD STORE © 2026 - زياد - أفوه - الواسطى<br>اتصل / واتساب: 01159805487<br>موقعي: https://ziad962008.github.io/ziad-store/</p>
 
@@ -170,14 +181,66 @@ function sendZiad(){
   window.open("https://wa.me/201159805487?text="+msg,"_blank");
 }
 function rate(n){
-  document.getElementById('rateMsg').innerText = "شكرا يا بطل! قيمت زياد " + n + " نجوم ⭐ - ابعت رأيك واتساب وهيتحط هنا";
+  document.getElementById('rateMsg').innerText = "شكرا يا بطل! قيمت زياد " + n + " نجوم ⭐";
   window.open("https://wa.me/201159805487?text=أهلا زياد، انا بقيم شغلك "+n+" نجوم ⭐","_blank");
 }
-function toggleMode(){
-  document.body.classList.toggle('light');
-}
+function toggleMode(){ document.body.classList.toggle('light'); }
 let c=150;
 setInterval(()=>{ c++; document.getElementById('counter').innerText=c; }, 5000);
+
+// شرار بينور - شفاف من غير خلفية سودة
+let canvas = document.getElementById('fireCanvas');
+let ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+let sparks = [];
+function newSpark(){
+  return {
+    x: Math.random() * canvas.width,
+    y: canvas.height + 10,
+    size: Math.random() * 3.5 + 1.5,
+    speedY: Math.random() * 2.5 + 1.5,
+    speedX: (Math.random() - 0.5) * 1.2,
+    life: 1,
+    twinkle: Math.random() * 100,
+    color: ['#fff200','#ffcc00','#ff9500','#ff4d00','#ff0000'][Math.floor(Math.random()*5)]
+  };
+}
+for(let i=0; i<70; i++){ sparks.push(newSpark()); sparks[i].y = Math.random()*canvas.height; }
+function drawFire(){
+  ctx.clearRect(0,0,canvas.width, canvas.height);
+  ctx.globalCompositeOperation = 'lighter';
+  sparks.forEach((s, i)=>{
+    s.y -= s.speedY;
+    s.x += s.speedX + Math.sin(s.y/25);
+    s.twinkle += 0.3;
+    s.life -= 0.0025;
+    if(s.y < -10 || s.life <= 0){ sparks[i] = newSpark(); }
+    let glowSize = s.size * 4 + Math.sin(s.twinkle) * 2;
+    let grad = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, glowSize);
+    grad.addColorStop(0, 'rgba(255,255,200,0.9)');
+    grad.addColorStop(0.3, s.color);
+    grad.addColorStop(1, 'rgba(255,0,0,0)');
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, glowSize, 0, Math.PI*2);
+    ctx.fillStyle = grad;
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.size * 0.6, 0, Math.PI*2);
+    ctx.fillStyle = 'rgba(255,255,255,0.95)';
+    ctx.shadowColor = '#ffcc00';
+    ctx.shadowBlur = 25;
+    ctx.fill();
+    ctx.shadowBlur = 0;
+  });
+  ctx.globalCompositeOperation = 'source-over';
+  requestAnimationFrame(drawFire);
+}
+drawFire();
+window.addEventListener('resize', ()=>{
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+});
 </script>
 
 </body>
