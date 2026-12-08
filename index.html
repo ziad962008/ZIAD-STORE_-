@@ -57,8 +57,8 @@ input,select,textarea{width:100%; padding:13px; border-radius:12px; border:1px s
 </head>
 <body>
 
-<!-- شرار بينور - شفاف من غير خلفية سودة -->
-<canvas id="fireCanvas" style="position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:9999;"></canvas>
+<!-- فيديو النار بتاعك - الأسود بيختفي -->
+<video autoplay muted loop playsinline src="fire.mp4" style="position:fixed; top:0; left:0; width:100%; height:100%; object-fit:cover; pointer-events:none; z-index:9999; mix-blend-mode:screen; opacity:0.9;"></video>
 
 <div class="fire-box">
   <span class="flames">🔥🔥🔥🔥🔥</span>
@@ -170,7 +170,7 @@ input,select,textarea{width:100%; padding:13px; border-radius:12px; border:1px s
 
 <a href="https://wa.me/?text=ادخل موقع زياد 🔥 https://ziad962008.github.io/ziad-store/" style="display:block; background:#111; color:#ffcc00; padding:13px; border-radius:14px; text-align:center; font-weight:bold; text-decoration:none; margin:15px; border:1px solid #ffcc00; position:relative; z-index:1;">ابعت موقعي لصاحبك 📲</a>
 
-<p class="footer">ZIAD STORE © 2026 - زياد - أفوه - الواسطى<br>اتصل / واتساب: 01159805487<br>موقعي: https://ziad962008.github.io/ziad-store/</p>
+<p class="footer">ZIAD STORE © 2026 - زياد - أفوه - الواسطى<br>اتصل / واتساب: 01159805487</p>
 
 <script>
 function sendZiad(){
@@ -187,60 +187,6 @@ function rate(n){
 function toggleMode(){ document.body.classList.toggle('light'); }
 let c=150;
 setInterval(()=>{ c++; document.getElementById('counter').innerText=c; }, 5000);
-
-// شرار بينور - شفاف من غير خلفية سودة
-let canvas = document.getElementById('fireCanvas');
-let ctx = canvas.getContext('2d');
-canvas.width = window.innerWidth;
-canvas.height = window.innerHeight;
-let sparks = [];
-function newSpark(){
-  return {
-    x: Math.random() * canvas.width,
-    y: canvas.height + 10,
-    size: Math.random() * 3.5 + 1.5,
-    speedY: Math.random() * 2.5 + 1.5,
-    speedX: (Math.random() - 0.5) * 1.2,
-    life: 1,
-    twinkle: Math.random() * 100,
-    color: ['#fff200','#ffcc00','#ff9500','#ff4d00','#ff0000'][Math.floor(Math.random()*5)]
-  };
-}
-for(let i=0; i<70; i++){ sparks.push(newSpark()); sparks[i].y = Math.random()*canvas.height; }
-function drawFire(){
-  ctx.clearRect(0,0,canvas.width, canvas.height);
-  ctx.globalCompositeOperation = 'lighter';
-  sparks.forEach((s, i)=>{
-    s.y -= s.speedY;
-    s.x += s.speedX + Math.sin(s.y/25);
-    s.twinkle += 0.3;
-    s.life -= 0.0025;
-    if(s.y < -10 || s.life <= 0){ sparks[i] = newSpark(); }
-    let glowSize = s.size * 4 + Math.sin(s.twinkle) * 2;
-    let grad = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, glowSize);
-    grad.addColorStop(0, 'rgba(255,255,200,0.9)');
-    grad.addColorStop(0.3, s.color);
-    grad.addColorStop(1, 'rgba(255,0,0,0)');
-    ctx.beginPath();
-    ctx.arc(s.x, s.y, glowSize, 0, Math.PI*2);
-    ctx.fillStyle = grad;
-    ctx.fill();
-    ctx.beginPath();
-    ctx.arc(s.x, s.y, s.size * 0.6, 0, Math.PI*2);
-    ctx.fillStyle = 'rgba(255,255,255,0.95)';
-    ctx.shadowColor = '#ffcc00';
-    ctx.shadowBlur = 25;
-    ctx.fill();
-    ctx.shadowBlur = 0;
-  });
-  ctx.globalCompositeOperation = 'source-over';
-  requestAnimationFrame(drawFire);
-}
-drawFire();
-window.addEventListener('resize', ()=>{
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
-});
 </script>
 
 </body>
